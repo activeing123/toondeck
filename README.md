@@ -54,6 +54,28 @@ pip install .
 | **Logs** | live terminal for whatever the deck started |
 | **Vault** | API keys per provider, stored in the OS keychain, with a real probe |
 
+## Skills
+
+ToonDeck treats skills as one folder shared by every agent instead of six
+private copies. Point the deck at your skills root and it:
+
+- **discovers** every `SKILL.md` package and validates its frontmatter
+  (`name`, `description`, optional `whenToUse`), reporting invalid entries
+  instead of hiding them;
+- **syncs** the canon into each agent's native location, in the shape that agent
+  expects — whole-directory links for Claude Code (`.claude/skills`), Agents
+  (`.agents/skills`) and Catpaw (`.catpaw/skills`), a per-skill farm for Codex
+  (`.codex/skills`), and flat command derivatives for Roo (`.roo/commands`) and
+  OpenCode (`.config/opencode/commands`);
+- **watches** the folder, so a new or edited skill reaches running agents
+  without restarts;
+- **removes reversibly** — a removed skill is archived, not silently deleted —
+  and `doctor` reports dangling links and missing `SKILL.md` files.
+
+The on-disk format is the Agent Skills convention: a directory containing
+`SKILL.md` with YAML frontmatter carrying `name` and `description` (optional
+`whenToUse`) — the same layout scanned by `@deepseek-ai/dsh-skill-filesystem`.
+
 ## Development
 
 ```bash
